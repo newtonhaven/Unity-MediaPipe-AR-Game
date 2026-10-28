@@ -1,459 +1,440 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="description"
+      content="Unity MediaPipe AR Game: a gesture-controlled Augmented Reality action-defense game that combines Google MediaPipe Hand Tracking and Unity AR Foundation for touch-free, physical hand interactions with virtual 3D elements"
+    >
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Unity MediaPipe AR Game: An augmented reality action-defense game integrating Google MediaPipe Hand Tracking and Unity AR Foundation for touch-free 3D spatial interactions.">
-  <title>Unity MediaPipe AR Game - Touch-Free Spatial Interactions</title>
+    <title>Unity MediaPipe AR Game Blog</title>
 
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+      rel="stylesheet"
+    >
 
-  <!-- Stylesheets via CDNs for reliability and speed -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Code Syntax Highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
-  <script>hljs.highlightAll();</script>
-
-  <!-- Custom Styling (Futuristic Dark Theme, Glassmorphism, Micro-animations) -->
-  <style>
-    :root {
-      --bg-color: #0b0f19;
-      --card-bg: rgba(17, 24, 39, 0.7);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text-color: #f3f4f6;
-      --text-muted: #9ca3af;
-      --primary-gradient: linear-gradient(135deg, #a78bfa 0%, #3b82f6 100%);
-      --secondary-gradient: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
-      --glow-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
-      --transition-speed: 0.3s;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      font-family: 'Inter', sans-serif;
-      background-image:
-        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 45%);
-      background-attachment: fixed;
-    }
-
-    h1,
-    h2,
-    h3,
-    .title {
-      font-family: 'Outfit', sans-serif;
-      color: #ffffff !important;
-      font-weight: 800;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: transparent;
-      padding-top: 4rem;
-      padding-bottom: 2rem;
-    }
-
-    .publication-title {
-      font-size: 3.5rem !important;
-      line-height: 1.15;
-      background: linear-gradient(to right, #ffffff, #c084fc, #60a5fa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 1.5rem !important;
-      text-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .subtitle-custom {
-      font-size: 1.3rem;
-      color: var(--text-muted);
-      max-width: 800px;
-      margin: 0 auto 2.5rem auto;
-      line-height: 1.6;
-    }
-
-    /* Buttons & Links */
-    .button-gradient {
-      background: var(--primary-gradient);
-      color: #ffffff !important;
-      border: none !important;
-      font-weight: 600;
-      transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-    }
-
-    .button-gradient:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
-    }
-
-    .button-outline {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border) !important;
-      color: #ffffff !important;
-      font-weight: 500;
-      transition: all var(--transition-speed) ease;
-    }
-
-    .button-outline:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2) !important;
-      transform: translateY(-1px);
-    }
-
-    /* Cards & Layout */
-    .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 2.5rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-      margin-bottom: 2rem;
-      transition: border-color var(--transition-speed) ease;
-    }
-
-    .glass-card:hover {
-      border-color: rgba(139, 92, 246, 0.3);
-    }
-
-    /* Image Mockups */
-    .image-container {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-      box-shadow: var(--glow-shadow);
-      background: #000;
-    }
-
-    /* Tab Controls */
-    .tab-container {
-      display: flex;
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 1.5rem;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 0.75rem 1.5rem;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: all var(--transition-speed) ease;
-      border-bottom: 2px solid transparent;
-    }
-
-    .tab-btn:hover {
-      color: #ffffff;
-    }
-
-    .tab-btn.active {
-      color: #a78bfa;
-      border-bottom-color: #a78bfa;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    /* Code Blocks */
-    pre {
-      background-color: #0d1117 !important;
-      border-radius: 10px;
-      padding: 1rem;
-      border: 1px solid var(--card-border);
-    }
-
-    code {
-      font-family: 'Courier New', Courier, monospace;
-    }
-
-    /* Bullet lists */
-    .feature-list li {
-      margin-bottom: 0.75rem;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .feature-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      color: #3b82f6;
-    }
-
-    /* Footer */
-    .footer {
-      background-color: #070a12;
-      border-top: 1px solid var(--card-border);
-      color: var(--text-muted);
-      padding: 3rem 0;
-    }
-
-    .footer a {
-      color: #60a5fa;
-    }
-
-    .footer a:hover {
-      color: #a78bfa;
-    }
-  </style>
-</head>
-
-<body>
-  <!-- HERO -->
-  <section class="hero has-text-centered">
-    <div class="container is-max-desktop">
-      <h1 class="title publication-title">
-        Unity MediaPipe AR Game
-      </h1>
-      <p class="subtitle-custom">
-        An augmented reality action-defense game integrating Google MediaPipe Hand Tracking (Vision Tasks) and Unity AR
-        Foundation for seamless, touch-free 3D spatial physical interactions.
-      </p>
-
-      <div class="buttons is-centered">
-        <a href="https://github.com/newtonhaven/Unity-MediaPipe-AR-Game" class="button button-gradient is-medium">
-          <span class="icon"><i class="fab fa-github"></i></span>
-          <span>GitHub Code</span>
-        </a>
-        <a href="raport.md" class="button button-outline is-medium">
-          <span class="icon"><i class="fa-solid fa-file-lines"></i></span>
-          <span>Technical Report</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- GAMEPLAY PREVIEW BANNER -->
-  <section class="section pt-0">
-    <div class="container is-max-desktop">
-      <div class="glass-card">
-        <h2 class="title is-3 has-text-centered mb-5">AR Workspace & Gameplay</h2>
-        <div class="image-container">
-          <img src="Assets/Images/space_cut 1.png" alt="Unity MediaPipe AR Game Preview Screenshot"
-            style="width: 100%; height: auto; display: block;">
-        </div>
-        <p class="has-text-centered mt-4 text-muted"
-          style="font-size: 0.95rem; font-style: italic; color: var(--text-muted);">
-          The game workspace showing the AR camera pass-through, the 3D-projected hand skeleton, and floating
-          interactive triggers.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABSTRACT / INTRODUCTION -->
-  <section class="section py-4">
-    <div class="container is-max-desktop">
-      <div class="glass-card">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content is-size-6" style="color: var(--text-color); line-height: 1.7;">
-          <p>
-            In traditional AR games, users interact with virtual objects via flat touch screens, which breaks immersion
-            and restricts interactions to 2D planes. This project presents a <strong>touch-free spatial interaction
-              framework</strong> by bridging Google MediaPipe's Hand Landmarker model directly with Unity's AR
-            Foundation.
-          </p>
-          <p>
-            By bypassing the camera hardware lock, marshaling multi-threaded native C++ callbacks, and using perspective
-            geometry to estimate depth dynamically, our bridge solution establishes a reliable interface for mapping
-            physical hand movements directly to Unity's 3D physics engine. Players can press virtual floating buttons,
-            shield themselves from threats, and launch rockets at targets using raw hand coordinates.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CORE BRIDGE SOLUTION (THE TECHNICAL EXPLANATION) -->
-  <section class="section py-4">
-    <div class="container is-max-desktop">
-      <div class="glass-card">
-        <h2 class="title is-3 mb-4">The AR-MediaPipe Bridge Solution</h2>
-        <p class="mb-5" style="color: var(--text-muted);">
-          Building touch-free interactions requires overcoming camera lock conflicts (ARCore/ARKit own the camera) and
-          thread limitations. Here are the core modules that bridge the gap:
-        </p>
-
-        <div class="tab-container">
-          <button class="tab-btn active" onclick="switchTab(event, 'cam-source')">Camera Redirection</button>
-          <button class="tab-btn" onclick="switchTab(event, 'dispatcher')">Thread Sync</button>
-          <button class="tab-btn" onclick="switchTab(event, 'depth-estimation')">Depth Estimation</button>
-        </div>
-
-        <!-- TAB 1: Camera Redirection -->
-        <div id="cam-source" class="tab-content active">
-          <div class="content mb-4">
-            <p>
-              To avoid camera device lock conflicts, <code>ARRawCameraSource.cs</code> taps into the AR Foundation
-              pipeline. It retrieves raw CPU images, converts them to <code>RGBA32</code> format with a MirrorY
-              transform, and updates a dynamic <code>Texture2D</code> passed to the tracking model.
-            </p>
-          </div>
-          <pre><code class="language-csharp">private unsafe void OnCameraFrameReceived(ARCameraFrameEventArgs eventArgs)
-{
-    if (!arCameraManager.TryAcquireLatestCpuImage(out XRCpuImage image)) return;
-
-    var conversionParams = new XRCpuImage.ConversionParams {
-        inputRect = new RectInt(0, 0, image.width, image.height),
-        outputDimensions = new Vector2Int(image.width, image.height),
-        outputFormat = TextureFormat.RGBA32,
-        transformation = XRCpuImage.Transformation.MirrorY
-    };
-
-    if (_outputTexture == null || _outputTexture.width != image.width) {
-        _outputTexture = new Texture2D(image.width, image.height, TextureFormat.RGBA32, false);
-    }
-
-    int size = image.GetConvertedDataSize(conversionParams);
-    var buffer = new NativeArray&lt;byte&gt;(size, Allocator.Temp);
-    image.Convert(conversionParams, new IntPtr(buffer.GetUnsafePtr()), buffer.Length);
-    _outputTexture.LoadRawTextureData(buffer);
-    _outputTexture.Apply();
-
-    image.Dispose();
-    buffer.Dispose();
-}</code></pre>
-        </div>
-
-        <!-- TAB 2: Thread Dispatcher -->
-        <div id="dispatcher" class="tab-content">
-          <div class="content mb-4">
-            <p>
-              MediaPipe runs inference asynchronous to Unity's game loop on a background thread. The thread-safe
-              <code>MainThreadDispatcher</code> enqueues actions from the background thread and invokes them during the
-              main <code>Update()</code> loop to safely execute Unity API operations.
-            </p>
-          </div>
-          <pre><code class="language-csharp">public class MainThreadDispatcher : MonoBehaviour
-{
-    private static readonly Queue&lt;Action&gt; _executionQueue = new Queue&lt;Action&gt;();
-
-    public void Enqueue(Action action)
-    {
-        lock (_executionQueue) {
-            _executionQueue.Enqueue(action);
-        }
-    }
-
-    void Update()
-    {
-        lock (_executionQueue) {
-            while (_executionQueue.Count > 0) {
-                _executionQueue.Dequeue().Invoke();
-            }
-        }
-    }
-}</code></pre>
-        </div>
-
-        <!-- TAB 3: Depth Estimation -->
-        <div id="depth-estimation" class="tab-content">
-          <div class="content mb-4">
-            <p>
-              To recover depth from a single 2D viewport perspective, we measure the relative size of the hand. We
-              compute the 2D Euclidean distance ($apparentSize$) between the <strong>Wrist</strong> (Joint 0) and the
-              <strong>Middle MCP</strong> (Joint 9). Z-depth is calculated using the formula: $z =
-              \frac{Multiplier}{apparentSize}$, mapping it into 3D world space.
-            </p>
-          </div>
-          <pre><code class="language-csharp">// Apparent size of the hand in 2D viewport
-float apparentSize = Vector2.Distance(new Vector2(wrist.x, wrist.y), new Vector2(middleMcp.x, middleMcp.y));
-if (apparentSize < 0.001f) apparentSize = 0.001f;
-
-// Calculate distance via perspective scaling
-float estimatedDepth = depthMultiplier / apparentSize;
-estimatedDepth = Mathf.Clamp(estimatedDepth, minDepth, maxDepth);
-
-// Translate viewport coordinates to 3D world space
-Vector3 worldPos = mainARCamera.ViewportToWorldPoint(new Vector3(1f - indexTip.x, 1f - indexTip.y, estimatedDepth));</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURE HIGHLIGHTS & PHYSICS -->
-  <section class="section py-4">
-    <div class="container is-max-desktop">
-      <div class="columns">
-        <div class="column">
-          <div class="glass-card" style="height: 100%;">
-            <h3 class="title is-4">Physics Hand Interactions</h3>
-            <ul class="feature-list" style="color: var(--text-muted);">
-              <li><strong>Dynamic Hand Visualizer</strong>: Reconstructs hand geometry dynamically in 3D using
-                coordinate mapping and custom point joints.</li>
-              <li><strong>Collision Proxy</strong>: Connects a sphere collider rigid body to the index finger tip to
-                translate gestures into physics triggers.</li>
-              <li><strong>Interactive Triggers</strong>: In-world shoot and shield button prefabs with built-in
-                cooldowns and audio feedback.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="column">
-          <div class="glass-card" style="height: 100%;">
-            <h3 class="title is-4">Entity & Anchor Mechanics</h3>
-            <ul class="feature-list" style="color: var(--text-muted);">
-              <li><strong>AR World Stabilization</strong>: Implements <code>ARAnchor</code> on Golem targets to lock
-                virtual enemies onto flat planes, preventing drift.</li>
-              <li><strong>Damage & Score Pipeline</strong>: Captures collisions with rocket rigidbodies, scoring, and
-                triggering explosions.</li>
-              <li><strong>Respawn Zoning</strong>: Destroys anchors, recalculates randomized positions in the player's
-                vicinity, and re-anchors targets.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container has-text-centered">
-      <div class="content">
-        <p>
-          <strong>Unity MediaPipe AR Game Blog</strong> | Built with bulma, highlight.js, and fontawesome.
-        </p>
-        <p>
-          Website theme structure adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> under
-          CC 4.0 License.
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Interactive Tabs Logic -->
-  <script>
-    function switchTab(evt, tabName) {
-      var i, tabcontent, tablinks;
-      tabcontent = document.getElementsByClassName("tab-content");
-      for (i = 0; i < tabcontent.length; i++) {
-        tabcontent[i].classList.remove("active");
+    <style>
+      body {
+        font-family: 'Noto Sans', sans-serif;
       }
-      tablinks = document.getElementsByClassName("tab-btn");
-      for (i = 0; i < tablinks.length; i++) {
-        tablinks[i].classList.remove("active");
-      }
-      document.getElementById(tabName).classList.add("active");
-      evt.currentTarget.classList.add("active");
-    }
-  </script>
-</body>
 
+      .footer .icon-link {
+        font-size: 25px;
+        color: #000;
+      }
+
+      .link-block a {
+        margin-top: 5px;
+        margin-bottom: 5px;
+      }
+
+      .dnerf {
+        font-variant: small-caps;
+      }
+
+      .publication-title {
+        font-family: 'Google Sans', sans-serif;
+      }
+
+      .publication-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .publication-video img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      .teaser .hero-body {
+        padding-top: 0;
+        padding-bottom: 3rem;
+      }
+
+      .content code {
+        white-space: nowrap;
+      }
+
+      .content ol,
+      .content ul {
+        text-align: left;
+      }
+
+      pre {
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">
+                Unity MediaPipe AR Game: Touch-Free Spatial Interaction
+              </h1>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <!-- Code Link. -->
+                  <span class="link-block">
+                    <a
+                      href="https://github.com/newtonhaven/Unity-MediaPipe-AR-Game"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Github Code</span>
+                    </a>
+                  </span>
+                  <!-- Report Link. -->
+                  <span class="link-block">
+                    <a
+                      href="raport.md"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fa-solid fa-file-lines"></i>
+                      </span>
+                      <span>Technical Report</span>
+                    </a>
+                  </span>
+                  <!-- APK Link. -->
+                  <span class="link-block">
+                    <a
+                      href="https://github.com/newtonhaven/Unity-MediaPipe-AR-Game/releases"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fa-brands fa-android"></i>
+                      </span>
+                      <span>APK (Releases)</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <h2 class="subtitle has-text-centered">
+            >Unity MediaPipe AR Game is an
+            interactive, gesture-controlled Augmented Reality action-defense
+            game. It integrates Google MediaPipe Hand Tracking (Vision Tasks
+            API) and Unity AR Foundation to enable touch-free, physical hand
+            interactions with virtual 3D elements in an AR workspace.
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <br class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Example</h2>
+            <div class="publication-video">
+              <img
+                src="Assets/Images/space_cut 1.png"
+                alt="Unity MediaPipe AR Game gameplay screenshot"
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Abstract. -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Unity MediaPipe AR Game is a gesture-controlled Augmented
+                Reality action-defense game built in Unity.
+              </p>
+              <p>
+                The game tracks the player's hand skeleton in real time
+                directly from the device's camera stream and maps a virtual 3D
+                collider to the index finger tip. This allows physical
+                collision triggers with virtual objects, so players can launch
+                rockets at enemy Golems and deploy force shields without ever
+                touching the screen.
+              </p>
+              <p>
+                Out-of-the-box, Google MediaPipe and Unity's AR Foundation
+                conflict because both compete for control over the camera
+                hardware. This project implements a custom bridge that
+                redirects the AR camera feed to MediaPipe's CPU image
+                processing pipeline without disrupting standard AR visual
+                overlays or camera tracking.
+              </p>
+            </div>
+          </div>
+        </div>
+        <br><br>
+        <!--/ Abstract. -->
+
+        <!-- Key Features. -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Key Features</h2>
+            <div class="content has-text-justified">
+              <ul>
+                <li>
+                  <strong>Real-time Hand Landmark Tracking</strong>: tracks the
+                  player's hand skeleton in real time directly from the
+                  device's camera stream using Google MediaPipe.
+                </li>
+                <li>
+                  <strong>AR Foundation Camera Integration</strong>:
+                  redirection of the device's AR camera feed to MediaPipe's CPU
+                  image processing pipeline without disrupting standard AR
+                  visual overlays or camera tracking.
+                </li>
+                <li>
+                  <strong>Scale-based 3D Depth Estimation</strong>: estimates
+                  the hand's distance (Z-depth) from the lens by analyzing the
+                  2D pixel distance between the Wrist and the Middle Finger MCP
+                  joint.
+                </li>
+                <li>
+                  <strong>Virtual Physics Interactions</strong>: maps a virtual
+                  3D collider to the player's index finger tip, allowing
+                  physical collision triggers with virtual objects.
+                </li>
+                <li>
+                  <strong>AR-Anchored Targets</strong>: interactive enemy
+                  targets (Golems) auto-anchor to physical space, react to
+                  missile impacts, update scores, and respawn in randomized
+                  areas.
+                </li>
+                <li>
+                  <strong>Physical Buttons</strong>: spawns in-world triggers
+                  (Shoot Rockets, Deploy Force Shields) that are clicked by
+                  physically tapping them with your virtual finger.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <br><br>
+        <!--/ Key Features. -->
+
+        <!-- How It Works. -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">How It Works</h2>
+            <div class="content has-text-justified">
+              <p>
+                The bridge solution that lets MediaPipe and AR Foundation share
+                one camera works in four steps:
+              </p>
+              <ol>
+                <li>
+                  <strong>Frame Acquisition</strong>:
+                  <code>ARRawCameraSource.cs</code> registers to
+                  <code>ARCameraManager.frameReceived</code>, captures the raw
+                  CPU image buffer via <code>TryAcquireLatestCpuImage</code>,
+                  and formats it to a <code>Texture2D</code> in
+                  <code>RGBA32</code> with Y-mirroring applied.
+                </li>
+                <li>
+                  <strong>Model Inference</strong>: the frame is fed into
+                  MediaPipe's hand tracking model, which computes landmark
+                  coordinates asynchronously on a native C++ thread.
+                </li>
+                <li>
+                  <strong>Main Thread Dispatching</strong>: to prevent thread
+                  safety violations, <code>MainThreadDispatcher.cs</code>
+                  enqueues MediaPipe callbacks and schedules them to execute on
+                  Unity's single-threaded main loop.
+                </li>
+                <li>
+                  <strong>2D-to-3D Coordinate Mapping</strong>: hand
+                  coordinates (x, y) are normalized ([0, 1] space) and flipped
+                  to match Unity's viewport coordinates, combined with
+                  scale-based depth, and projected to 3D world space
+                  coordinates via <code>Camera.ViewportToWorldPoint()</code>.
+                </li>
+              </ol>
+              <p>
+                For a deep dive into the technical details and formulas, check
+                out the full
+                <a href="raport.md">Technical Report</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+        <br><br>
+        <!--/ How It Works. -->
+
+        <!-- Project Structure. -->
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column">
+              <div class="content">
+                <h2 class="title is-3">Project Structure</h2>
+                <p>Key scripts of the project:</p>
+                <ul>
+                  <li>
+                    <code>ARRawCameraSource.cs</code>: custom frame-tap bridge
+                    between Unity AR Foundation and MediaPipe.
+                  </li>
+                  <li>
+                    <code>HandLandmarkerRunner.cs</code>: configures MediaPipe
+                    hand landmark tasks, feeds inputs, handles output
+                    callbacks, and moves the virtual finger.
+                  </li>
+                  <li>
+                    <code>HandSkeletonVisualizer.cs</code>: renders the
+                    skeletal structure of the tracked hand joints in 3D.
+                  </li>
+                  <li>
+                    <code>ShootButton.cs</code>: logic for the virtual shoot
+                    button, instantiating and firing physical rockets.
+                  </li>
+                  <li>
+                    <code>ShieldButton.cs</code>: activates a protective force
+                    field on a cooldown timer.
+                  </li>
+                  <li>
+                    <code>GolemTarget.cs</code>: handles AR anchoring, damage
+                    collisions, score dispatching, and respawning.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- How to Play. -->
+            <div class="column">
+              <h2 class="title is-3">How to Play</h2>
+              <div class="columns is-centered">
+                <div class="column content">
+                  <ol>
+                    <li>
+                      Hold your phone/device up to scan your environment.
+                    </li>
+                    <li>
+                      Bring your hand into the camera's view. You will see a
+                      virtual skeleton overlay mapped onto your joints.
+                    </li>
+                    <li>
+                      Move your hand to position your virtual index finger tip
+                      over the 3D buttons floating in the space.
+                    </li>
+                    <li>
+                      <strong>Press the Shoot Button</strong> to launch rockets
+                      at the Golem target.
+                    </li>
+                    <li>
+                      <strong>Press the Shield Button</strong> to activate a
+                      protective shield if targets fire back or to test the
+                      barrier.
+                    </li>
+                    <li>
+                      Look at the floating scoreboard to track your score as
+                      you destroy targets!
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--/ How to Play. -->
+        </div>
+        <br><br>
+        <!--/ Project Structure. -->
+
+        <!-- Installation. -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Installation &amp; Setup</h2>
+            <div class="content has-text-justified">
+              <p>
+                <strong>Requirements</strong>: Unity 2022.3 LTS (or higher) and
+                an AR-compatible mobile device, either an ARCore-supported
+                Android device (USB debugging enabled) or an ARKit-supported
+                iOS device. Alternatively, a computer webcam can be used for
+                in-editor testing (<code>UNITY_EDITOR</code>).
+              </p>
+              <p>
+                The APK file is available in
+                <a
+                  href="https://github.com/newtonhaven/Unity-MediaPipe-AR-Game/releases"
+                  >Releases</a
+                >.
+              </p>
+              <p><strong>Steps for build:</strong></p>
+              <ol>
+                <li>
+                  <strong>Clone the repository</strong>:
+                  <pre><code>git clone https://github.com/newtonhaven/Unity-MediaPipe-AR-Game.git
+cd Unity-MediaPipe-AR-Game</code></pre>
+                </li>
+                <li>
+                  <strong>Open in Unity</strong>: launch Unity Hub, click
+                  <strong>Add</strong>, and select the project folder. Ensure
+                  the project platform is switched to Android or iOS in
+                  <strong>File &gt; Build Settings</strong>.
+                </li>
+                <li>
+                  <strong>MediaPipe models</strong>: confirm that
+                  <code>hand_landmarker.bytes</code> is present in the
+                  <code>Assets/StreamingAssets</code> folder. If missing,
+                  retrieve it from the MediaPipe website and place it there.
+                </li>
+                <li>
+                  <strong>Build and deploy</strong>: open
+                  <code>Assets/Scenes/Main.unity</code> (or the corresponding
+                  main AR scene), go to
+                  <strong>File &gt; Build Settings</strong>, select your target
+                  platform, and click <strong>Build and Run</strong>.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      <!--/ Installation. -->
+    </section>
+    <br><br>
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+              <p>
+                Website is taken from
+                <a
+                  rel="license"
+                  href="https://github.com/nerfies/nerfies.github.io"
+                >
+                  here</a
+                >
+                under CC 4.0 License.
+              </p>
+              <p>
+                This project is licensed under the MIT License. Hand tracking
+                is powered by
+                <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker"
+                  >Google MediaPipe</a
+                >.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
