@@ -76,11 +76,13 @@ namespace Mediapipe.Unity.Sample.HandLandmarkDetection
                     continue;
                 }
 
+                long ts = GetCurrentTimestampMillisec();
+                LatencyMeter.MarkSent(ts);                                   // <-- add
                 textureFrame.ReadTextureOnCPU(arSource.GetCurrentTexture(), false, false);
                 var image = textureFrame.BuildCPUImage();
                 textureFrame.Release();
 
-                taskApi.DetectAsync(image, GetCurrentTimestampMillisec(), imageProcessingOptions);
+                taskApi.DetectAsync(image, ts, imageProcessingOptions);      // use ts here
                 yield return waitForEndOfFrame;
             }
         }
@@ -121,6 +123,7 @@ namespace Mediapipe.Unity.Sample.HandLandmarkDetection
                         float ly = 1f - indexTip.y;
                         Vector3 worldPos = mainARCamera.ViewportToWorldPoint(new Vector3(lx, ly, estimatedDepth));
                         physicsFinger.position = worldPos;
+                        LatencyMeter.MarkApplied(timestamp);
                     });
                 }
             }

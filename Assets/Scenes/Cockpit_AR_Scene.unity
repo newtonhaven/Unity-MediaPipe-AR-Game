@@ -1159,6 +1159,8 @@ GameObject:
   - component: {fileID: 668515061}
   - component: {fileID: 668515060}
   - component: {fileID: 668515059}
+  - component: {fileID: 668515063}
+  - component: {fileID: 668515062}
   m_Layer: 0
   m_Name: AR Session
   m_TagString: Untagged
@@ -1191,7 +1193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AttemptUpdate: 1
-  m_MatchFrameRate: 1
+  m_MatchFrameRate: 0
   m_TrackingMode: 2
 --- !u!4 &668515061
 Transform:
@@ -1208,6 +1210,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &668515062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668515058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64201a9cea0d6945a639c438b8cdcae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &668515063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668515058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb7eadfb56a0d84189fe716e266396f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &679837012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2075,10 +2101,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e2298922e572af449d3ca95fe872f66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  physicsFinger: {fileID: 172461562}
-  mainCamera: {fileID: 1843927844}
-  interactionDepth: 0.3
-  _fingerRigidbody: {fileID: 0}
 --- !u!114 &1064799470
 MonoBehaviour:
   m_ObjectHideFlags: 0
