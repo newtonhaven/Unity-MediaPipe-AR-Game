@@ -82,3 +82,7 @@ For a deep dive into the technical details and formulas, check out the full [Tec
 
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+<a href="https://www.flaticon.com/free-icons/cockpit" title="cockpit icons">Cockpit icons created by Kanyanee Watanajitkasem - Flaticon</a>
+
+<a href="https://www.flaticon.com/free-icons/monster" title="monster icons">Monster icons created by Magnific - Flaticon</a>
